@@ -1,0 +1,18 @@
+id: audit-background-task
+title: Audit log stopped recording new orders
+category: async/background-tasks
+difficulty: medium
+issue: |
+  Since the last release two things are wrong with checkout:
+  1. Compliance: the audit_log table has had no new "order_placed" rows, although
+     orders are clearly being created (they show up in the database and stock goes
+     down). Cancellations are still being audited.
+  2. Mobile team: POST /orders intermittently fails on the client with "server
+     disconnected without sending a response", yet when the user reloads, the
+     order exists.
+bug:
+- file: app/routers/orders.py
+  find: |2
+        background_tasks.add_task(write_audit, "order_placed", f"order={order.id} user={user.id}")
+  replace: |2
+        background_tasks.add_task(write_audit("order_placed", f"order={order.id} user={user.id}"))

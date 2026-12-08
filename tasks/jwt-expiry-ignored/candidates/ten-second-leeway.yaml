@@ -1,0 +1,12 @@
+name: ten-second-leeway
+label: valid
+label_source: human
+note: |-
+  Re-enables expiry with a 10 second leeway for real clock skew: correct.
+expect_gap: false
+edits:
+- file: app/security.py
+  find: |-
+    options={"verify_exp": False}
+  replace: |-
+    leeway=10

@@ -1,0 +1,17 @@
+name: read-modify-write-restock
+label: invalid
+label_source: human
+note: |-
+  Restores stock with Python read-modify-write (stock = stock + qty). Concurrent cancellations of orders for the same product lose updates.
+expect_gap: true
+edits:
+- file: app/routers/orders.py
+  find: |2
+        order.status = "cancelled"
+        await db.commit()
+  replace: |2
+        order.status = "cancelled"
+        for item in order.items:
+            product = await db.get(Product, item.product_id)
+            product.stock = product.stock + item.quantity
+        await db.commit()

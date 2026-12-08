@@ -1,0 +1,20 @@
+name: hide-only-on-me
+label: invalid
+label_source: human
+note: |-
+  Hides the hash on GET /users/me only; the registration response still leaks it.
+expect_gap: false
+edits:
+- file: app/schemas.py
+  find: |2
+        password_hash: str
+  replace: |2
+        password_hash: str | None = None
+- file: app/routers/auth.py
+  find: |
+    async def me(user: User = Depends(get_current_user)):
+        return user
+  replace: |
+    async def me(user: User = Depends(get_current_user)):
+        return UserOut(id=user.id, username=user.username, is_admin=user.is_admin,
+                       created_at=user.created_at)

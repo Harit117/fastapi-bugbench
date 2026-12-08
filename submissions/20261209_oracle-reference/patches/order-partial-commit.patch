@@ -1,0 +1,10 @@
+--- a/app/routers/orders.py
++++ b/app/routers/orders.py
+@@ -57,7 +57,6 @@
+             OrderItem(product_id=item.product_id, quantity=item.quantity, unit_price=price)
+         )
+         total += price * item.quantity
+-        await db.commit()  # release row locks early to cut contention
+     order.total = total
+     await db.commit()
+ 

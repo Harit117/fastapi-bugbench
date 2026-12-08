@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_orders::test_concurrent_orders_do_not_oversell"
+  ],
+  "always_fail": [
+    "test_orders::test_concurrent_orders_do_not_oversell"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_orders::test_concurrent_orders_do_not_oversell"
+    ],
+    [
+      "test_orders::test_concurrent_orders_do_not_oversell"
+    ],
+    [
+      "test_orders::test_concurrent_orders_do_not_oversell"
+    ],
+    [
+      "test_orders::test_concurrent_orders_do_not_oversell"
+    ]
+  ],
+  "validated_at": "2026-12-09T01:52:19"
+}

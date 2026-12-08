@@ -1,0 +1,18 @@
+name: forbidden-403
+label: valid
+label_source: human
+note: |-
+  Returns 403 for someone else's order instead of 404. The issue does not say which status to use; 404 hides that the order exists, 403 is also a common, acceptable choice.
+expect_gap: false
+edits:
+- file: app/routers/orders.py
+  find: |2
+        if order is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found")
+        return order
+  replace: |2
+        if order is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found")
+        if order.user_id != user.id:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Not your order")
+        return order

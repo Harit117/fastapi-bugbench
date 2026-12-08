@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_security::test_expired_token_rejected[expired_ago0]",
+    "test_security::test_expired_token_rejected[expired_ago1]"
+  ],
+  "always_fail": [
+    "test_security::test_expired_token_rejected[expired_ago0]",
+    "test_security::test_expired_token_rejected[expired_ago1]"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_security::test_expired_token_rejected[expired_ago0]",
+      "test_security::test_expired_token_rejected[expired_ago1]"
+    ],
+    [
+      "test_security::test_expired_token_rejected[expired_ago0]",
+      "test_security::test_expired_token_rejected[expired_ago1]"
+    ],
+    [
+      "test_security::test_expired_token_rejected[expired_ago0]",
+      "test_security::test_expired_token_rejected[expired_ago1]"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:28:51"
+}

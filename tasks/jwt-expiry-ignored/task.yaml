@@ -1,0 +1,17 @@
+id: jwt-expiry-ignored
+title: Old access tokens keep working forever
+category: security/authn
+difficulty: medium
+issue: |
+  Security: access tokens are configured with a 30 minute lifetime, but a token
+  captured from a session two hours ago is still accepted by GET /users/me.
+  Expired tokens must be rejected with 401.
+bug:
+- file: app/security.py
+  find: |2
+        return jwt.decode(token, settings.jwt_secret, algorithms=["HS256"])
+  replace: |2
+        # tolerate client clock skew
+        return jwt.decode(
+            token, settings.jwt_secret, algorithms=["HS256"], options={"verify_exp": False}
+        )

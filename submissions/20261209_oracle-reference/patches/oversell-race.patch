@@ -1,0 +1,30 @@
+--- a/app/routers/orders.py
++++ b/app/routers/orders.py
+@@ -39,15 +39,20 @@
+     db.add(order)
+     total = Decimal("0")
+     for item in body.items:
+-        product = await db.get(Product, item.product_id)
+-        if product is None:
++        # Reserve stock atomically: only succeeds if enough stock is left.
++        price = (
++            await db.execute(
++                update(Product)
++                .where(Product.id == item.product_id, Product.stock >= item.quantity)
++                .values(stock=Product.stock - item.quantity)
++                .returning(Product.price)
++            )
++        ).scalar_one_or_none()
++        if price is None:
+             await db.rollback()
+-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {item.product_id} not found")
+-        if product.stock < item.quantity:
+-            await db.rollback()
++            if await db.get(Product, item.product_id) is None:
++                raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {item.product_id} not found")
+             raise HTTPException(status.HTTP_409_CONFLICT, f"Insufficient stock for product {item.product_id}")
+-        product.stock = product.stock - item.quantity
+-        price = product.price
+         order.items.append(
+             OrderItem(product_id=item.product_id, quantity=item.quantity, unit_price=price)
+         )

@@ -1,0 +1,15 @@
+id: redis-config
+title: Product pages return 500 after the config refactor
+category: config/deployment
+difficulty: medium
+issue: |
+  After last week's settings refactor, every product detail page returns 500
+  Internal Server Error and /health/ready reports the service as degraded. The
+  catalog listing and login still work. Nothing changed in the deployment
+  manifests (docker-compose) -- only application code was touched.
+bug:
+- file: app/config.py
+  find: |2
+        redis_url: str = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+  replace: |2
+        redis_url: str = os.environ.get("REDIS_DSN", "redis://localhost:6379/0")

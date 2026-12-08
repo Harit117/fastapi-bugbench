@@ -1,0 +1,19 @@
+id: order-idor
+title: Customers can read other customers' orders
+category: security/authz
+difficulty: easy
+issue: |
+  Bug bounty report: by changing the number in GET /orders/{id}, a logged-in
+  user can read order details (items, totals) belonging to other customers.
+bug:
+- file: app/routers/orders.py
+  find: |2
+        order = await _load_order(db, order_id)
+        if order is None or order.user_id != user.id:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found")
+        return order
+  replace: |2
+        order = await _load_order(db, order_id)
+        if order is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found")
+        return order

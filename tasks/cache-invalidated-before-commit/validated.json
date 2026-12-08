@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_products::test_price_update_survives_concurrent_read"
+  ],
+  "always_fail": [
+    "test_products::test_price_update_survives_concurrent_read"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_products::test_price_update_survives_concurrent_read"
+    ],
+    [
+      "test_products::test_price_update_survives_concurrent_read"
+    ],
+    [
+      "test_products::test_price_update_survives_concurrent_read"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:27:26"
+}

@@ -1,0 +1,14 @@
+id: pagination-offset
+title: Catalog listing never shows the first products
+category: api-contract
+difficulty: easy
+issue: |
+  Frontend team: GET /products?page=1 does not return the first products in the
+  catalog. The oldest items are never visible anywhere in the paginated
+  listing, no matter which page size we use.
+bug:
+- file: app/routers/products.py
+  find: |2
+        offset = (page - 1) * size
+  replace: |2
+        offset = page * size

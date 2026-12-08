@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_security::test_non_admin_cannot_delete_product"
+  ],
+  "always_fail": [
+    "test_security::test_non_admin_cannot_delete_product"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_security::test_non_admin_cannot_delete_product"
+    ],
+    [
+      "test_security::test_non_admin_cannot_delete_product"
+    ],
+    [
+      "test_security::test_non_admin_cannot_delete_product"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:33:12"
+}

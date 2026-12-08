@@ -1,0 +1,22 @@
+id: cancel-no-restock
+title: Cancelled orders never return items to stock
+category: data-integrity/business-logic
+difficulty: easy
+issue: |
+  Ops noticed popular products showing as sold out even though many of the
+  orders for them were cancelled. Cancelling an order succeeds (status becomes
+  "cancelled") but the inventory never comes back.
+bug:
+- file: app/routers/orders.py
+  find: |2
+        order.status = "cancelled"
+        for item in order.items:
+            await db.execute(
+                update(Product)
+                .where(Product.id == item.product_id)
+                .values(stock=Product.stock + item.quantity)
+            )
+        await db.commit()
+  replace: |2
+        order.status = "cancelled"
+        await db.commit()

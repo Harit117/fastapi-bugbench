@@ -1,0 +1,14 @@
+--- a/app/routers/products.py
++++ b/app/routers/products.py
+@@ -68,10 +68,9 @@
+         raise HTTPException(status.HTTP_404_NOT_FOUND, "Product not found")
+     for field, value in body.model_dump(exclude_unset=True).items():
+         setattr(product, field, value)
+-    # invalidate first so readers never see a stale entry
+-    await get_redis().delete(product_key(product_id))
+     await db.commit()
+     await db.refresh(product)
++    await get_redis().delete(product_key(product_id))
+     return product
+ 
+ 

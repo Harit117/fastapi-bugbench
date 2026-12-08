@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_security::test_password_hash_never_exposed"
+  ],
+  "always_fail": [
+    "test_security::test_password_hash_never_exposed"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_security::test_password_hash_never_exposed"
+    ],
+    [
+      "test_security::test_password_hash_never_exposed"
+    ],
+    [
+      "test_security::test_password_hash_never_exposed"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:31:51"
+}

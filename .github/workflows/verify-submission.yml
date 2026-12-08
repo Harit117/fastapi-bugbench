@@ -1,0 +1,48 @@
+# Re-grades leaderboard submissions. For every submission folder a pull request
+# adds, each task's code is rebuilt from the buggy app + the submitted patch,
+# deployed fresh with Docker, and graded with the hidden suite. The claimed
+# results must reproduce.
+#
+# Runs with `pull_request` (not pull_request_target): no secrets, read-only token.
+# The PR's own copy of this workflow is what runs, so maintainers must check that
+# a submission PR changes nothing outside submissions/ (the job also enforces it).
+name: Verify submission
+
+on:
+  pull_request:
+    paths: ["submissions/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Only submissions/ changed, and the packs are well formed
+        run: python -m bugbench verify --structure-only --changed-since "origin/${{ github.base_ref }}"
+
+      - name: Pre-pull images
+        run: |
+          docker pull postgres:16-alpine
+          docker pull redis:7-alpine
+          docker pull python:3.12-slim
+
+      - name: Re-grade every task on a fresh deployment
+        run: python -m bugbench verify --changed-since "origin/${{ github.base_ref }}" --workers 2

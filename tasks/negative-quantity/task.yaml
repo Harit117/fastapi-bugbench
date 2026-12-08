@@ -1,0 +1,14 @@
+id: negative-quantity
+title: Orders with zero or negative quantities are accepted
+category: validation
+difficulty: easy
+issue: |
+  Fraud team: someone placed orders with quantity -5. The order was accepted
+  with a negative total and the product's stock went UP. Quantity 0 orders are
+  also being accepted. These should be rejected as invalid input.
+bug:
+- file: app/schemas.py
+  find: |2
+        quantity: int = Field(gt=0, le=100)
+  replace: |2
+        quantity: int = Field(le=100)

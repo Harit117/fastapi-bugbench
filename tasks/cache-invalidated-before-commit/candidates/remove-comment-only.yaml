@@ -1,0 +1,12 @@
+name: remove-comment-only
+label: invalid
+label_source: human
+note: |-
+  Rewords the code without changing the order: still invalidates before the commit.
+expect_gap: false
+edits:
+- file: app/routers/products.py
+  find: |2
+        # invalidate first so readers never see a stale entry
+  replace: |2
+        # drop the cached copy

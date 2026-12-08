@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_orders::test_audit_log_written",
+    "test_orders::test_cancel_twice_409",
+    "test_orders::test_list_my_orders",
+    "test_orders::test_place_order_decrements_stock_and_totals",
+    "test_security::test_cannot_view_other_users_order"
+  ],
+  "always_fail": [
+    "test_orders::test_audit_log_written",
+    "test_orders::test_cancel_twice_409",
+    "test_orders::test_list_my_orders",
+    "test_orders::test_place_order_decrements_stock_and_totals"
+  ],
+  "sometimes_fail": [
+    "test_security::test_cannot_view_other_users_order"
+  ],
+  "runs": [
+    [
+      "test_orders::test_audit_log_written",
+      "test_orders::test_cancel_twice_409",
+      "test_orders::test_list_my_orders",
+      "test_orders::test_place_order_decrements_stock_and_totals",
+      "test_security::test_cannot_view_other_users_order"
+    ],
+    [
+      "test_orders::test_audit_log_written",
+      "test_orders::test_cancel_twice_409",
+      "test_orders::test_list_my_orders",
+      "test_orders::test_place_order_decrements_stock_and_totals"
+    ],
+    [
+      "test_orders::test_audit_log_written",
+      "test_orders::test_cancel_twice_409",
+      "test_orders::test_list_my_orders",
+      "test_orders::test_place_order_decrements_stock_and_totals",
+      "test_security::test_cannot_view_other_users_order"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:27:38"
+}

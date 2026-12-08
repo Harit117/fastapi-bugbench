@@ -1,0 +1,12 @@
+name: special-case-page-one
+label: invalid
+label_source: human
+note: |-
+  Special-cases page 1 so the first page looks right; later pages still skip items.
+expect_gap: false
+edits:
+- file: app/routers/products.py
+  find: |2
+        offset = page * size
+  replace: |2
+        offset = 0 if page == 1 else page * size

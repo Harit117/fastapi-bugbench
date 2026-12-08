@@ -1,0 +1,11 @@
+--- a/app/routers/orders.py
++++ b/app/routers/orders.py
+@@ -63,7 +63,7 @@
+     r = get_redis()
+     for item in body.items:
+         await r.delete(product_key(item.product_id))
+-    background_tasks.add_task(write_audit("order_placed", f"order={order.id} user={user.id}"))
++    await write_audit("order_placed", f"order={order.id} user={user.id}")
+     return await _load_order(db, order.id)
+ 
+ 

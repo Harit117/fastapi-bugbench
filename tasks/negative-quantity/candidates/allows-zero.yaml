@@ -1,0 +1,12 @@
+name: allows-zero
+label: invalid
+label_source: human
+note: |-
+  Rejects negatives but still allows quantity 0 (ge=0 instead of gt=0).
+expect_gap: false
+edits:
+- file: app/schemas.py
+  find: |2
+        quantity: int = Field(le=100)
+  replace: |2
+        quantity: int = Field(ge=0, le=100)

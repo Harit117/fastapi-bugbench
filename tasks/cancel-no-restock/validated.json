@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_orders::test_cancel_order_restores_stock",
+    "test_orders::test_concurrent_cancellations_restore_all_stock"
+  ],
+  "always_fail": [
+    "test_orders::test_cancel_order_restores_stock",
+    "test_orders::test_concurrent_cancellations_restore_all_stock"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_orders::test_cancel_order_restores_stock",
+      "test_orders::test_concurrent_cancellations_restore_all_stock"
+    ],
+    [
+      "test_orders::test_cancel_order_restores_stock",
+      "test_orders::test_concurrent_cancellations_restore_all_stock"
+    ],
+    [
+      "test_orders::test_cancel_order_restores_stock",
+      "test_orders::test_concurrent_cancellations_restore_all_stock"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:28:46"
+}

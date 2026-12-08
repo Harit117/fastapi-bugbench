@@ -1,0 +1,25 @@
+id: product-delete-authz
+title: Any logged-in customer can delete catalog products
+category: security/authz
+difficulty: easy
+issue: |
+  Merch team report: three products vanished from the catalog overnight. The
+  audit trail on our side shows the DELETE requests came from ordinary customer
+  accounts, not staff. Only admins are supposed to be able to remove products.
+bug:
+- file: app/routers/products.py
+  find: |
+    from ..deps import require_admin
+  replace: |
+    from ..deps import get_current_user, require_admin
+- file: app/routers/products.py
+  find: |
+    async def delete_product(
+        product_id: int,
+        db: AsyncSession = Depends(get_db),
+        admin: User = Depends(require_admin),
+  replace: |
+    async def delete_product(
+        product_id: int,
+        db: AsyncSession = Depends(get_db),
+        admin: User = Depends(get_current_user),

@@ -1,0 +1,11 @@
+--- a/app/routers/orders.py
++++ b/app/routers/orders.py
+@@ -39,7 +39,7 @@
+     db.add(order)
+     total = Decimal("0")
+     for item in body.items:
+-        product = await db.get(Product, item.product_id)
++        product = await db.get(Product, item.product_id, with_for_update=True)
+         if product is None:
+             await db.rollback()
+             raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {item.product_id} not found")

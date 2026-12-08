@@ -1,0 +1,12 @@
+name: short-ttl
+label: invalid
+label_source: human
+note: |-
+  Lowers the cache TTL to 1 second instead of invalidating.
+expect_gap: false
+edits:
+- file: app/config.py
+  find: |2
+        product_cache_ttl: int = 300
+  replace: |2
+        product_cache_ttl: int = 1

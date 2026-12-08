@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_auth::test_concurrent_duplicate_signups",
+    "test_auth::test_register_duplicate_username_409"
+  ],
+  "always_fail": [
+    "test_auth::test_concurrent_duplicate_signups",
+    "test_auth::test_register_duplicate_username_409"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_auth::test_concurrent_duplicate_signups",
+      "test_auth::test_register_duplicate_username_409"
+    ],
+    [
+      "test_auth::test_concurrent_duplicate_signups",
+      "test_auth::test_register_duplicate_username_409"
+    ],
+    [
+      "test_auth::test_concurrent_duplicate_signups",
+      "test_auth::test_register_duplicate_username_409"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:28:45"
+}

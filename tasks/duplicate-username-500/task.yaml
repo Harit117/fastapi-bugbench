@@ -1,0 +1,18 @@
+id: duplicate-username-500
+title: Signing up with a taken username crashes with 500
+category: error-handling
+difficulty: easy
+issue: |
+  Signup form shows "Internal Server Error" when someone picks a username that
+  already exists. Clients expect a 409 Conflict so they can show "username
+  taken". Our error tracker is also filling up with these.
+bug:
+- file: app/routers/auth.py
+  find: |2
+        try:
+            await db.commit()
+        except IntegrityError:
+            await db.rollback()
+            raise HTTPException(status.HTTP_409_CONFLICT, "Username already taken")
+  replace: |2
+        await db.commit()

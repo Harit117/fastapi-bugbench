@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_products::test_list_products_first_page_starts_at_lowest_id",
+    "test_products::test_list_products_pages_cover_everything"
+  ],
+  "always_fail": [
+    "test_products::test_list_products_first_page_starts_at_lowest_id",
+    "test_products::test_list_products_pages_cover_everything"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_products::test_list_products_first_page_starts_at_lowest_id",
+      "test_products::test_list_products_pages_cover_everything"
+    ],
+    [
+      "test_products::test_list_products_first_page_starts_at_lowest_id",
+      "test_products::test_list_products_pages_cover_everything"
+    ],
+    [
+      "test_products::test_list_products_first_page_starts_at_lowest_id",
+      "test_products::test_list_products_pages_cover_everything"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:31:50"
+}

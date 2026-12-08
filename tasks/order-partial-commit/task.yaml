@@ -1,0 +1,19 @@
+id: order-partial-commit
+title: Failed orders still eat inventory and leave ghost orders
+category: data-integrity/transactions
+difficulty: medium
+issue: |
+  Warehouse says stock counts keep drifting down. Reproduction from support: a
+  customer put two products in one order, the second one was out of stock, the
+  API correctly answered 409 "Insufficient stock" -- but the first product's
+  stock still went down, and the customer now sees a strange order with total
+  0.00 in their order history.
+bug:
+- file: app/routers/orders.py
+  find: |2
+            total += price * item.quantity
+        order.total = total
+  replace: |2
+            total += price * item.quantity
+            await db.commit()  # release row locks early to cut contention
+        order.total = total

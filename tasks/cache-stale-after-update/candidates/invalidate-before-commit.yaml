@@ -1,0 +1,15 @@
+name: invalidate-before-commit
+label: invalid
+label_source: human
+note: |-
+  Deletes the cache key BEFORE the commit. A read between delete and commit re-caches the old price for the full TTL.
+expect_gap: true
+edits:
+- file: app/routers/products.py
+  find: |2
+            setattr(product, field, value)
+        await db.commit()
+  replace: |2
+            setattr(product, field, value)
+        await get_redis().delete(product_key(product_id))
+        await db.commit()

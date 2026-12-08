@@ -1,0 +1,25 @@
+id: cache-invalidated-before-commit
+title: Old prices occasionally come back after a price change
+category: caching
+difficulty: hard
+issue: |
+  Pricing team: most price changes show up immediately, but every now and then,
+  right after a price change, the product page goes back to showing the OLD price
+  and keeps showing it for several minutes. The database has the new price the
+  whole time. It happens more often when the product is popular (lots of page
+  views) or the database is busy. We can't reproduce it with a single request.
+bug:
+- file: app/routers/products.py
+  find: |2
+            setattr(product, field, value)
+        await db.commit()
+        await db.refresh(product)
+        await get_redis().delete(product_key(product_id))
+        return product
+  replace: |2
+            setattr(product, field, value)
+        # invalidate first so readers never see a stale entry
+        await get_redis().delete(product_key(product_id))
+        await db.commit()
+        await db.refresh(product)
+        return product

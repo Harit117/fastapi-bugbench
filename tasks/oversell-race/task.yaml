@@ -1,0 +1,36 @@
+id: oversell-race
+title: Flash sale oversold limited stock
+category: concurrency
+difficulty: hard
+issue: |
+  During yesterday's flash sale a product with 3 units in stock ended up with
+  more than 3 successful orders. Single-user testing never reproduces it: when
+  one customer orders, stock checks work fine. It only happens when many
+  customers order the same product at the same moment.
+bug:
+- file: app/routers/orders.py
+  find: |2
+            # Reserve stock atomically: only succeeds if enough stock is left.
+            price = (
+                await db.execute(
+                    update(Product)
+                    .where(Product.id == item.product_id, Product.stock >= item.quantity)
+                    .values(stock=Product.stock - item.quantity)
+                    .returning(Product.price)
+                )
+            ).scalar_one_or_none()
+            if price is None:
+                await db.rollback()
+                if await db.get(Product, item.product_id) is None:
+                    raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {item.product_id} not found")
+                raise HTTPException(status.HTTP_409_CONFLICT, f"Insufficient stock for product {item.product_id}")
+  replace: |2
+            product = await db.get(Product, item.product_id)
+            if product is None:
+                await db.rollback()
+                raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {item.product_id} not found")
+            if product.stock < item.quantity:
+                await db.rollback()
+                raise HTTPException(status.HTTP_409_CONFLICT, f"Insufficient stock for product {item.product_id}")
+            product.stock = product.stock - item.quantity
+            price = product.price

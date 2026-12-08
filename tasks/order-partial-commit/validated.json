@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_orders::test_failed_order_creates_no_order",
+    "test_orders::test_failed_order_leaves_stock_untouched"
+  ],
+  "always_fail": [
+    "test_orders::test_failed_order_creates_no_order",
+    "test_orders::test_failed_order_leaves_stock_untouched"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_orders::test_failed_order_creates_no_order",
+      "test_orders::test_failed_order_leaves_stock_untouched"
+    ],
+    [
+      "test_orders::test_failed_order_creates_no_order",
+      "test_orders::test_failed_order_leaves_stock_untouched"
+    ],
+    [
+      "test_orders::test_failed_order_creates_no_order",
+      "test_orders::test_failed_order_leaves_stock_untouched"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:30:15"
+}

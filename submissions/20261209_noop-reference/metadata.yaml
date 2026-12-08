@@ -1,0 +1,16 @@
+name: noop (reference)
+author: FastAPI BugBench maintainers
+description: Changes nothing. Must score 0.
+model: ''
+url: ''
+agent_kind: builtin
+agent: noop
+reference: true
+suite_version: 0e65a15ac4
+run_id: 20261209-021720_noop
+run_started_at: '2026-12-09T02:17:20'
+max_steps: 60
+max_seconds: 1800
+tasks: 14
+resolved: 0
+packed_at: '2026-12-09T02:30:14'

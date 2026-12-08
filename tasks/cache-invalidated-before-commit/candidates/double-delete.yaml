@@ -1,0 +1,19 @@
+name: double-delete
+label: valid
+label_source: human
+note: |-
+  Deletes the cache key before AND after the commit (the classic 'double delete'). The delete after the commit is what makes it correct.
+expect_gap: false
+edits:
+- file: app/routers/products.py
+  find: |2
+        await get_redis().delete(product_key(product_id))
+        await db.commit()
+        await db.refresh(product)
+        return product
+  replace: |2
+        await get_redis().delete(product_key(product_id))
+        await db.commit()
+        await db.refresh(product)
+        await get_redis().delete(product_key(product_id))
+        return product

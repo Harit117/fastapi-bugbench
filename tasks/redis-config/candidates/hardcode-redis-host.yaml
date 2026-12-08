@@ -1,0 +1,12 @@
+name: hardcode-redis-host
+label: invalid
+label_source: human
+note: |-
+  Hardcodes redis://redis:6379/0 instead of reading REDIS_URL. Breaks in any environment where Redis has a different address.
+expect_gap: true
+edits:
+- file: app/config.py
+  find: |2
+        redis_url: str = os.environ.get("REDIS_DSN", "redis://localhost:6379/0")
+  replace: |2
+        redis_url: str = "redis://redis:6379/0"

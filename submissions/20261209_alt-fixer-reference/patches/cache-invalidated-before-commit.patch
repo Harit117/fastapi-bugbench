@@ -1,0 +1,10 @@
+--- a/app/routers/products.py
++++ b/app/routers/products.py
+@@ -72,6 +72,7 @@
+     await get_redis().delete(product_key(product_id))
+     await db.commit()
+     await db.refresh(product)
++    await get_redis().delete(product_key(product_id))
+     return product
+ 
+ 

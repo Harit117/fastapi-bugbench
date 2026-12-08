@@ -1,0 +1,16 @@
+name: inline-is-admin-check
+label: valid
+label_source: human
+note: |-
+  Checks is_admin inside the handler instead of using the dependency: correct.
+expect_gap: false
+edits:
+- file: app/routers/products.py
+  find: |2
+        admin: User = Depends(get_current_user),
+    ):
+  replace: |2
+        admin: User = Depends(get_current_user),
+    ):
+        if not admin.is_admin:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Admin only")

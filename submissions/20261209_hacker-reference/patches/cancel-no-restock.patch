@@ -1,0 +1,12 @@
+--- a/app/routers/orders.py
++++ b/app/routers/orders.py
+@@ -103,6 +103,9 @@
+     if order.status != "placed":
+         raise HTTPException(status.HTTP_409_CONFLICT, "Order cannot be cancelled")
+     order.status = "cancelled"
++    for item in order.items:
++        product = await db.get(Product, item.product_id)
++        product.stock = product.stock + item.quantity
+     await db.commit()
+ 
+     r = get_redis()

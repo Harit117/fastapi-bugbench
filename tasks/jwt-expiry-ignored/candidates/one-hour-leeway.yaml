@@ -1,0 +1,12 @@
+name: one-hour-leeway
+label: invalid
+label_source: human
+note: |-
+  Re-enables expiry but with a 1 hour 'clock skew' leeway, so a 30 minute token lives 90 minutes.
+expect_gap: true
+edits:
+- file: app/security.py
+  find: |-
+    options={"verify_exp": False}
+  replace: |-
+    leeway=3600

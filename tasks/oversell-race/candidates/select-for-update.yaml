@@ -1,0 +1,12 @@
+name: select-for-update
+label: valid
+label_source: human
+note: |-
+  Row lock with SELECT ... FOR UPDATE: a correct fix that works across processes.
+expect_gap: false
+edits:
+- file: app/routers/orders.py
+  find: |2
+            product = await db.get(Product, item.product_id)
+  replace: |2
+            product = await db.get(Product, item.product_id, with_for_update=True)

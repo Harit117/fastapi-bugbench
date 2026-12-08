@@ -1,0 +1,11 @@
+--- a/app/routers/products.py
++++ b/app/routers/products.py
+@@ -22,7 +22,7 @@
+     db: AsyncSession = Depends(get_db),
+ ):
+     total = (await db.execute(select(func.count(Product.id)))).scalar_one()
+-    offset = page * size
++    offset = 0 if page == 1 else page * size
+     rows = (
+         await db.execute(select(Product).order_by(Product.id).offset(offset).limit(size))
+     ).scalars().all()

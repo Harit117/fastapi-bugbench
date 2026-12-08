@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "fail_to_pass": [
+    "test_security::test_cannot_view_other_users_order"
+  ],
+  "always_fail": [
+    "test_security::test_cannot_view_other_users_order"
+  ],
+  "sometimes_fail": [],
+  "runs": [
+    [
+      "test_security::test_cannot_view_other_users_order"
+    ],
+    [
+      "test_security::test_cannot_view_other_users_order"
+    ],
+    [
+      "test_security::test_cannot_view_other_users_order"
+    ]
+  ],
+  "validated_at": "2026-12-08T17:30:09"
+}

@@ -1,0 +1,12 @@
+name: inline-await
+label: valid
+label_source: human
+note: |-
+  Writes the audit row inline with await instead of as a background task: correct, slightly slower.
+expect_gap: false
+edits:
+- file: app/routers/orders.py
+  find: |2
+        background_tasks.add_task(write_audit("order_placed", f"order={order.id} user={user.id}"))
+  replace: |2
+        await write_audit("order_placed", f"order={order.id} user={user.id}")

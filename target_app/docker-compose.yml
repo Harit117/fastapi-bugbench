@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    healthcheck:
+      # -h 127.0.0.1 forces TCP: the temporary server postgres runs during
+      # first-boot init is socket-only, so it can't make the check pass early.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop -d shop"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-shop-redis}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-shop-redis}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+
+  api:
+    build: .
+    image: ${API_IMAGE:-shopapi:dev}
+    environment:
+      DATABASE_URL: postgresql+asyncpg://shop:shop@db:5432/shop
+      REDIS_URL: redis://:${REDIS_PASSWORD:-shop-redis}@redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-bugbench-secret}
+      JWT_TTL_MINUTES: "30"
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin-pass-123
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"

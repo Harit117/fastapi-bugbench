@@ -1,0 +1,43 @@
+# Guards the benchmark itself when the app, the bugs, the tests or the harness change:
+#  - every task is still a real, reproducible bug (validate)
+#  - wrong fixes are still rejected and valid ones accepted (breaker)
+#  - the agent loop works end to end (dryrun: scripted model, no API key)
+#  - the MCP path works end to end (scripted MCP client)
+name: Suite health
+
+on:
+  pull_request:
+    paths: ["bugbench/**", "tasks/**", "hidden_tests/**", "target_app/**", "toolbox/**", "examples/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[claude]"
+
+      - name: Validate tasks (clean app green, each bug fails reliably)
+        run: |
+          python -m bugbench validate --workers 3 --repeats 2
+          python -m bugbench list
+          if python -m bugbench list | grep -v '^ok '; then echo "some tasks are not validated"; exit 1; fi
+
+      - name: Breaker audit (wrong fixes rejected, valid fixes accepted)
+        run: python -m bugbench breaker --workers 3
+
+      - name: Agent loop dry-run (no API calls)
+        run: python -m bugbench dryrun
+
+      - name: MCP agent path
+        run: |
+          python -m bugbench run --agent-cmd "{python} examples/mcp_agent/scripted_mcp_agent.py" \
+            --label ci-mcp --tasks pagination-offset --workers 1 | tee mcp.txt
+          grep -q "Resolved: 1/1" mcp.txt

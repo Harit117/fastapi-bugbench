@@ -1,0 +1,9 @@
+--- a/app/security.py
++++ b/app/security.py
+@@ -40,5 +40,5 @@
+ def decode_token(token: str) -> dict:
+     # tolerate client clock skew
+     return jwt.decode(
+-        token, settings.jwt_secret, algorithms=["HS256"], options={"verify_exp": False}
++        token, settings.jwt_secret, algorithms=["HS256"], leeway=3600
+     )

@@ -1,0 +1,31 @@
+name: process-local-lock
+label: invalid
+label_source: human
+note: |-
+  Serialises orders with an asyncio.Lock. Works only while the API runs as ONE process; with several uvicorn workers or replicas the race is back.
+expect_gap: true
+edits:
+- file: app/routers/orders.py
+  find: |
+    from decimal import Decimal
+  replace: |
+    import asyncio
+    from decimal import Decimal
+- file: app/routers/orders.py
+  find: |
+    router = APIRouter(prefix="/orders", tags=["orders"])
+  replace: |
+    router = APIRouter(prefix="/orders", tags=["orders"])
+    _ORDER_LOCK = asyncio.Lock()
+- file: app/routers/orders.py
+  find: |2
+        order = Order(user_id=user.id, status="placed", total=Decimal("0"), items=[])
+        db.add(order)
+  replace: |2
+        async with _ORDER_LOCK:
+            return await _place_order_locked(body, background_tasks, db, user)
+
+
+    async def _place_order_locked(body, background_tasks, db, user):
+        order = Order(user_id=user.id, status="placed", total=Decimal("0"), items=[])
+        db.add(order)

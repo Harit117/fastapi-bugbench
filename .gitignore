@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# local runs: trajectories, workspaces, logs. Share results via submissions/ instead.
+runs/
+site/
