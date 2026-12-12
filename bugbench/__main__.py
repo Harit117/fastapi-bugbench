@@ -159,15 +159,24 @@ def cmd_run(args) -> None:
     }, indent=2), encoding="utf-8")
     print(f"[{_now()}] {len(tasks)} tasks -> {run_root}", flush=True)
     results = []
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(run_one, t, agent, agent_kwargs, run_root,
-                               args.max_steps, args.max_seconds): t for t in tasks}
-        for fut in as_completed(futures):
-            r = fut.result()
-            results.append(r)
-            flag = "RESOLVED" if r["resolved"] else ("SEC-REGRESSION" if r["security_regressions"] else "failed")
-            print(f"[{_now()}] {r['task']:28s} {flag:15s} F2P {r['f2p_passed']}/{r['f2p_total']} "
-                  f"P2P {r['p2p_passed']}/{r['p2p_total']} steps={r['steps']}", flush=True)
+
+    def record(r: dict) -> None:
+        results.append(r)
+        flag = "RESOLVED" if r["resolved"] else ("SEC-REGRESSION" if r["security_regressions"] else "failed")
+        print(f"[{_now()}] {r['task']:28s} {flag:15s} F2P {r['f2p_passed']}/{r['f2p_total']} "
+              f"P2P {r['p2p_passed']}/{r['p2p_total']} steps={r['steps']}", flush=True)
+
+    if args.workers <= 1:
+        # main thread: Ctrl+C (KeyboardInterrupt) only reaches the main thread, and
+        # `serve` relies on it to stop waiting and grade what is there
+        for t in tasks:
+            record(run_one(t, agent, agent_kwargs, run_root, args.max_steps, args.max_seconds))
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(run_one, t, agent, agent_kwargs, run_root,
+                                   args.max_steps, args.max_seconds): t for t in tasks}
+            for fut in as_completed(futures):
+                record(fut.result())
     (run_root / "summary.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     report = build_report(results, label)
     from .leaderboard import collect_runs

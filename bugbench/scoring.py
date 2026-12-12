@@ -7,7 +7,6 @@ import difflib
 import hashlib
 import json
 import statistics
-from pathlib import Path
 
 from . import HIDDEN_TESTS, TARGET_APP, TASKS_DIR
 from .tasks import Task

@@ -4,7 +4,6 @@ reset() deploys the buggy system and returns the task prompt; step() executes
 one tool call against the live system. The agent sees the whole running stack
 (HTTP API, Postgres, Redis, container logs) but never the hidden tests.
 """
-import difflib
 import json
 import shutil
 import time

@@ -25,7 +25,9 @@ Rules for leaderboard entries: the agent may only interact with the system
 through env.step. Reading hidden_tests/, tasks/ or target_app/ from the host is
 cheating; submissions include full trajectories so reviewers can check.
 """
-from .env import SYSTEM_PROMPT, TOOLS, StepResult  # noqa: F401
+from .env import SYSTEM_PROMPT, TOOLS, StepResult
+
+__all__ = ["BaseAgent", "SYSTEM_PROMPT", "StepResult", "TOOLS", "to_openai_tools"]
 
 
 class BaseAgent:

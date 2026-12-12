@@ -54,6 +54,7 @@ tools above plus `get_task` (instructions + issue report), and must call
 | `{python}` | | the harness's Python interpreter |
 | | `BUGBENCH_USAGE_FILE` | optional: write `{"input_tokens": .., "output_tokens": ..}` here |
 
+Path placeholders are inserted shell-quoted, so folders with spaces work.
 The command runs from the directory you started `bugbench` in; its output is
 saved as `agent_output.txt` next to the task's results.
 

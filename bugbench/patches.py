@@ -32,6 +32,12 @@ def make_diff(before: Path, after: Path, sub: str = "app") -> tuple[str, int]:
     return "".join(out), changed
 
 
+def count_changed_lines(diff: str) -> int:
+    """Added + removed lines, counted the same way make_diff counts them."""
+    return sum(1 for line in diff.splitlines()
+               if line[:1] in "+-" and line[:3] not in ("+++", "---"))
+
+
 def _parse(diff: str) -> list[dict]:
     files, cur, hunk = [], None, None
     lines = diff.splitlines(True)

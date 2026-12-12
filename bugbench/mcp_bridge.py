@@ -14,6 +14,7 @@ the trajectory log and grading are identical for every kind of agent.
 """
 import json
 import os
+import shlex
 import signal
 import subprocess
 import sys
@@ -111,8 +112,29 @@ class EpisodeMCPServer:
         cfg.write_text(json.dumps({"mcpServers": {"bugbench": {"type": "http", "url": self.url}}}, indent=2),
                        encoding="utf-8")
         return {"mcp_url": self.url, "prompt_file": str(prompt_file), "mcp_config": str(cfg),
-                "task_id": self.env.task.id, "run_dir": str(run_dir),
-                "python": f'"{sys.executable}"'}
+                "task_id": self.env.task.id, "run_dir": str(run_dir), "python": sys.executable}
+
+
+PATH_PLACEHOLDERS = ("prompt_file", "mcp_config", "run_dir", "python")
+
+
+def _shell_quote(value: str) -> str:
+    if sys.platform == "win32":
+        return '"' + value.replace('"', '\\"') + '"'
+    return shlex.quote(value)
+
+
+def fill_placeholders(command: str, values: dict[str, str]) -> str:
+    """Substitute {placeholders}. Paths are shell-quoted so folders with spaces work,
+    unless the user already wrapped the placeholder in quotes."""
+    for key in PLACEHOLDERS:
+        token, raw = "{" + key + "}", values[key]
+        if key in PATH_PLACEHOLDERS:
+            for q in ('"', "'"):
+                command = command.replace(q + token + q, q + raw + q)
+            raw = _shell_quote(raw)
+        command = command.replace(token, raw)
+    return command
 
 
 def _kill_tree(proc: subprocess.Popen) -> None:
@@ -140,7 +162,7 @@ class CommandAgent:
     server and must finish by calling its submit tool.
 
     Placeholders in the command: {mcp_url} {prompt_file} {mcp_config} {task_id} {run_dir}
-    {python} (the harness's interpreter, quoted).
+    {python} (the harness's interpreter). Path placeholders are inserted shell-quoted.
     The same values are in the environment as BUGBENCH_MCP_URL, BUGBENCH_PROMPT_FILE,
     BUGBENCH_MCP_CONFIG, BUGBENCH_TASK, BUGBENCH_RUN_DIR. The program may write token usage as
     JSON ({"input_tokens": .., "output_tokens": ..}) to $BUGBENCH_USAGE_FILE.
@@ -156,9 +178,7 @@ class CommandAgent:
         server = EpisodeMCPServer(env, prompt).start()
         try:
             values = server.write_client_files(env.run_dir)
-            cmd = self.command
-            for key in PLACEHOLDERS:
-                cmd = cmd.replace("{" + key + "}", values[key])
+            cmd = fill_placeholders(self.command, values)
             usage_file = env.run_dir / "agent_usage.json"
             cwd = Path.cwd()  # where `bugbench run` was started, so relative paths in the command work
             child_env = {**os.environ, "BUGBENCH_MCP_URL": values["mcp_url"],

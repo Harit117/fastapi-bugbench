@@ -27,7 +27,7 @@ import yaml
 
 from . import ROOT
 from .grader import grade
-from .patches import PatchError, apply_patch
+from .patches import PatchError, apply_patch, count_changed_lines
 from .scoring import REFERENCE_AGENTS, suite_version
 from .tasks import load_tasks, materialize
 
@@ -125,6 +125,11 @@ def check_structure(sub: dict, require_complete: bool = True) -> list[str]:
         patch, traj = d / "patches" / f"{t}.patch", d / "trajectories" / f"{t}.jsonl.gz"
         if not patch.exists():
             problems.append(f"{t}: patch missing")
+        else:
+            # lines_changed earns the precision bonus, so recount it from the patch itself
+            real = count_changed_lines(patch.read_text(encoding="utf-8"))
+            if real != r.get("lines_changed"):
+                problems.append(f"{t}: patch changes {real} lines, results claim {r.get('lines_changed')}")
         if not traj.exists():
             problems.append(f"{t}: trajectory missing")
             continue
