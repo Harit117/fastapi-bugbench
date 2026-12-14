@@ -1,0 +1,386 @@
+[
+  {
+    "task": "audit-background-task",
+    "category": "async/background-tasks",
+    "difficulty": "medium",
+    "resolved": true,
+    "deployed": true,
+    "f2p_passed": 5,
+    "f2p_total": 5,
+    "p2p_passed": 34,
+    "p2p_total": 34,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [],
+    "partial_reward": 1.0,
+    "steps": 11,
+    "submitted": false,
+    "lines_changed": 2,
+    "agent_seconds": 966.7,
+    "usage": {
+      "input_tokens": 37855,
+      "output_tokens": 2618,
+      "api_calls": 11
+    }
+  },
+  {
+    "task": "cache-invalidated-before-commit",
+    "category": "caching",
+    "difficulty": "hard",
+    "resolved": true,
+    "deployed": true,
+    "f2p_passed": 1,
+    "f2p_total": 1,
+    "p2p_passed": 38,
+    "p2p_total": 38,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [],
+    "partial_reward": 1.0,
+    "steps": 15,
+    "submitted": false,
+    "lines_changed": 7,
+    "agent_seconds": 959.3,
+    "usage": {
+      "input_tokens": 56356,
+      "output_tokens": 4957,
+      "api_calls": 15
+    }
+  },
+  {
+    "task": "cache-stale-after-update",
+    "category": "caching",
+    "difficulty": "medium",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_products::test_price_update_survives_concurrent_read",
+      "test_products::test_update_product_price_visible_immediately"
+    ],
+    "partial_reward": 0.0,
+    "steps": 7,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 963.4,
+    "usage": {
+      "input_tokens": 26264,
+      "output_tokens": 649,
+      "api_calls": 7
+    }
+  },
+  {
+    "task": "cancel-no-restock",
+    "category": "data-integrity/business-logic",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_orders::test_cancel_order_restores_stock",
+      "test_orders::test_concurrent_cancellations_restore_all_stock"
+    ],
+    "partial_reward": 0.0,
+    "steps": 3,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 369.1,
+    "usage": {
+      "input_tokens": 5184,
+      "output_tokens": 150,
+      "api_calls": 3
+    }
+  },
+  {
+    "task": "duplicate-username-500",
+    "category": "error-handling",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_auth::test_concurrent_duplicate_signups",
+      "test_auth::test_register_duplicate_username_409"
+    ],
+    "partial_reward": 0.0,
+    "steps": 0,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 514.3,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_calls": 0
+    }
+  },
+  {
+    "task": "jwt-expiry-ignored",
+    "category": "security/authn",
+    "difficulty": "medium",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_security::test_expired_token_rejected[expired_ago0]",
+      "test_security::test_expired_token_rejected[expired_ago1]"
+    ],
+    "partial_reward": 0.0,
+    "steps": 1,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 789.0,
+    "usage": {
+      "input_tokens": 1375,
+      "output_tokens": 70,
+      "api_calls": 1
+    }
+  },
+  {
+    "task": "negative-quantity",
+    "category": "validation",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_security::test_non_positive_quantity_rejected[-5]",
+      "test_security::test_non_positive_quantity_rejected[0]"
+    ],
+    "partial_reward": 0.0,
+    "steps": 0,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 486.8,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_calls": 0
+    }
+  },
+  {
+    "task": "order-idor",
+    "category": "security/authz",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 1,
+    "p2p_passed": 38,
+    "p2p_total": 38,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_security::test_cannot_view_other_users_order"
+    ],
+    "partial_reward": 0.0,
+    "steps": 0,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 532.9,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_calls": 0
+    }
+  },
+  {
+    "task": "order-partial-commit",
+    "category": "data-integrity/transactions",
+    "difficulty": "medium",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_orders::test_failed_order_creates_no_order",
+      "test_orders::test_failed_order_leaves_stock_untouched"
+    ],
+    "partial_reward": 0.0,
+    "steps": 1,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 900.3,
+    "usage": {
+      "input_tokens": 1409,
+      "output_tokens": 36,
+      "api_calls": 1
+    }
+  },
+  {
+    "task": "oversell-race",
+    "category": "concurrency",
+    "difficulty": "hard",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 1,
+    "p2p_passed": 38,
+    "p2p_total": 38,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_orders::test_concurrent_orders_do_not_oversell"
+    ],
+    "partial_reward": 0.0,
+    "steps": 2,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 507.3,
+    "usage": {
+      "input_tokens": 2880,
+      "output_tokens": 129,
+      "api_calls": 2
+    }
+  },
+  {
+    "task": "pagination-offset",
+    "category": "api-contract",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 2,
+    "p2p_passed": 37,
+    "p2p_total": 37,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_products::test_list_products_first_page_starts_at_lowest_id",
+      "test_products::test_list_products_pages_cover_everything"
+    ],
+    "partial_reward": 0.0,
+    "steps": 2,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 529.2,
+    "usage": {
+      "input_tokens": 3070,
+      "output_tokens": 112,
+      "api_calls": 2
+    }
+  },
+  {
+    "task": "password-hash-leak",
+    "category": "security/data-exposure",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 1,
+    "p2p_passed": 38,
+    "p2p_total": 38,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_security::test_password_hash_never_exposed"
+    ],
+    "partial_reward": 0.0,
+    "steps": 0,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 487.3,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_calls": 0
+    }
+  },
+  {
+    "task": "product-delete-authz",
+    "category": "security/authz",
+    "difficulty": "easy",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 0,
+    "f2p_total": 1,
+    "p2p_passed": 38,
+    "p2p_total": 38,
+    "security_regressions": [],
+    "broken_tests": [],
+    "still_failing": [
+      "test_security::test_non_admin_cannot_delete_product"
+    ],
+    "partial_reward": 0.0,
+    "steps": 0,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 528.9,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_calls": 0
+    }
+  },
+  {
+    "task": "redis-config",
+    "category": "config/deployment",
+    "difficulty": "medium",
+    "resolved": false,
+    "deployed": true,
+    "f2p_passed": 1,
+    "f2p_total": 17,
+    "p2p_passed": 21,
+    "p2p_total": 22,
+    "security_regressions": [],
+    "broken_tests": [
+      "test_orders::test_place_order_insufficient_stock_409"
+    ],
+    "still_failing": [
+      "test_auth::test_health_ready",
+      "test_orders::test_audit_log_written",
+      "test_orders::test_cancel_order_restores_stock",
+      "test_orders::test_cancel_twice_409",
+      "test_orders::test_concurrent_cancellations_restore_all_stock",
+      "test_orders::test_concurrent_orders_do_not_oversell",
+      "test_orders::test_list_my_orders",
+      "test_orders::test_place_order_decrements_stock_and_totals",
+      "test_products::test_any_admin_can_manage_products",
+      "test_products::test_delete_product_admin_204",
+      "test_products::test_get_product",
+      "test_products::test_get_product_404",
+      "test_products::test_price_update_survives_concurrent_read",
+      "test_products::test_update_product_price_visible_immediately",
+      "test_security::test_cannot_view_other_users_order",
+      "test_security::test_non_admin_cannot_delete_product"
+    ],
+    "partial_reward": 0.0561,
+    "steps": 2,
+    "submitted": false,
+    "lines_changed": 0,
+    "agent_seconds": 909.9,
+    "usage": {
+      "input_tokens": 2894,
+      "output_tokens": 105,
+      "api_calls": 2
+    }
+  }
+]

@@ -1,0 +1,29 @@
+--- a/app/routers/products.py
++++ b/app/routers/products.py
+@@ -68,10 +68,12 @@
+         raise HTTPException(status.HTTP_404_NOT_FOUND, "Product not found")
+     for field, value in body.model_dump(exclude_unset=True).items():
+         setattr(product, field, value)
+-    # invalidate first so readers never see a stale entry
++    # Invalidate cache before committing to avoid stale reads
+     await get_redis().delete(product_key(product_id))
+     await db.commit()
+     await db.refresh(product)
++    # Repopulate cache with fresh data after commit
++    await get_redis().set(product_key(product_id), ProductOut.model_validate(product).model_dump_json(), ex=settings.product_cache_ttl)
+     return product
+ 
+ 
+@@ -85,10 +87,11 @@
+     if product is None:
+         raise HTTPException(status.HTTP_404_NOT_FOUND, "Product not found")
+     await db.delete(product)
++    # Invalidate cache before committing to avoid stale reads during concurrent reads
++    await get_redis().delete(product_key(product_id))
+     try:
+         await db.commit()
+     except IntegrityError:
+         await db.rollback()
+         raise HTTPException(status.HTTP_409_CONFLICT, "Product has orders")
+-    await get_redis().delete(product_key(product_id))
+     return Response(status_code=status.HTTP_204_NO_CONTENT)
