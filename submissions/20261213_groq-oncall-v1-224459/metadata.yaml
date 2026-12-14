@@ -1,9 +1,9 @@
 name: Groq Oncall v1
-author: AD
+author: Anni (@beastrog)
 description: Groq tool-calling agent. Run was heavily rate limited, most tasks ended
   before the agent could act.
 model: openai/gpt-oss-120b
-url: ''
+url: https://github.com/beastrog
 agent_kind: plugin
 agent: examples/python_agent/groq_oncall_agent.py:GroqOncallAgent
 reference: false
